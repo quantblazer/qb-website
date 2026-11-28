@@ -121,6 +121,7 @@ nav a:hover { color: var(--ink); }
   align-items: center;
 }
 .flow-col { display: grid; gap: 16px; }
+.flow-4 { grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; }
 .node {
   display: flex;
   flex-direction: column;
@@ -253,3 +254,14 @@ a.node:hover { border-color: var(--ink); }
   .steps { grid-template-columns: 1fr; }
   nav { gap: 14px; }
 }
+
+/* Inline code in text */
+.points code, .project p code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0 5px;
+  border-radius: 4px;
+}
+.site-footer .footer-row > span:last-child { max-width: 46em; }
