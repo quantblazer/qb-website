@@ -99,7 +99,7 @@
           <li><strong>An end-of-day gate.</strong> A night is marked ready only when its last bar is the session close and the required pairs are in. The pilot's cycle starts the moment it is.</li>
           <li><strong>No survivorship bias.</strong> Delisted pairs keep their history. Gaps in Kraken's archive are filled from older releases, and every day records where it came from.</li>
           <li><strong>Published and backed up.</strong> Each ready snapshot goes to cloud storage, snapshot first and pointer last, and development machines sync and verify it with <code>qb-dev sync</code>.</li>
-          <li><strong>One folder per source.</strong> Each vendor and asset class is its own domain that shares nothing with the others, so futures data can be added beside Kraken.</li>
+          <li><strong>One folder per source.</strong> Each vendor and asset class is its own domain that shares nothing with the others, so futures data sits beside Kraken's.</li>
         </ul>
         <p class="meta">Rust &middot; NautilusTrader Parquet catalog &middot; Backblaze B2</p>
       </div>
@@ -142,8 +142,19 @@ eod.json -&gt; ready for the session?</code></pre>
         <li><strong>Same package, same fills.</strong> Strategies arrive as hashed packages from qb-dev, and every run records the data version it used, so a result can always be reproduced.</li>
         <li><strong>Only what the account can trade.</strong> Pairs the exchange does not offer in the account's region are left out of the data itself, so the backtest never holds a coin the account cannot.</li>
         <li><strong>Told, not watched.</strong> Telegram and email say when a ticket is ready or something failed, and a dead man's switch raises the alarm if the pilot goes quiet.</li>
-        <li><strong>Built from modules.</strong> Data vendors and brokers are modules switched on in settings. Kraken is the first of each; futures data and other brokers are planned the same way.</li>
+        <li><strong>Built from modules.</strong> Data vendors and brokers are modules switched on in settings. Kraken was the first of each; IQFeed futures data and Interactive Brokers followed.</li>
       </ul>
+
+      <h3>Futures, on paper first</h3>
+      <p>
+        A second data module downloads micro futures from IQFeed (CME, CBOT, COMEX, NYMEX, Eurex and
+        CFE, with CME's E-nanos), with history from 2010, and builds 1-hour bars and daily bars for
+        the regular trading hours from them. Strategies still decide once a day, on the full-size
+        contract's longer history, while their orders go to the smaller contract at a set time.
+        A second broker module trades them through Interactive Brokers and rolls each position to
+        the next contract before it expires. It runs on an Interactive Brokers paper account; live
+        futures trading has not started.
+      </p>
       <p class="meta">Rust &middot; Docker &middot; SQLite &middot; NautilusTrader backtest worker</p>
     </div>
   </section>

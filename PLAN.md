@@ -41,7 +41,7 @@ theme only. Responsive down to phone width.
 | Hero | Headline, one-paragraph summary, logo |
 | How it fits | Diagram: Data layer → Strategy Kit and qb-dev → Quant Blazer Pilot → Kraken account. Same package on the same data, same fills |
 | Data layer | What it does, six points (raw never changes, snapshots, end-of-day gate, no survivorship bias, publish and sync, one folder per source), domain folder layout |
-| Quant Blazer Pilot | Five nightly steps (data, backtest, ticket, approve, send and track), six "how it works" points |
+| Quant Blazer Pilot | Five nightly steps (data, backtest, ticket, approve, send and track), six "how it works" points, a futures paragraph (IQFeed data, Interactive Brokers on paper; 2026-12-21) |
 | Strategy Kit and qb-dev | What they do, six points (gate, studies, holdout, view, portfolios, AI agent), example commands |
 | Footer | Copyright, "not investment advice", NautilusTrader non-affiliation notice |
 
@@ -64,4 +64,4 @@ its provider, account region and caps, the paused hub (`qb-hub`) and the planned
 ## Ideas for later
 - Writing section linked to the Substack, once there is a URL.
 - Dark theme, once there is a light-coloured logo. The current mark is navy on transparency.
-- Futures (Databento, IQFeed) and other brokers, once those modules are built.
+- Futures live at Interactive Brokers, once it trades live (the page says paper only, added 2026-12-21).
