@@ -13,9 +13,8 @@ folder) and how its parts fit together:
 3. **Strategy Kit and qb-dev** (`qb-strategy-kit`, `qb-dev`) — Python SDK and backtest worker on
    NautilusTrader, and the research CLI around it: new, backtest, check, robustness studies, holdout,
    view, package, portfolios, Claude Code plugin and MCP server.
-4. **qb-scout** — research bot that turns documents and links into reviewed wiki pages.
-
-**Dropped from the site on 2026-11-27** (owner's request): IQFeed Downloader, Kraken Downloader and
+**Dropped from the site on 2026-12-21:** qb-scout, the research bot (the owner dropped it; the wiki is
+now written by hand). **Dropped on 2026-11-27** (owner's request): IQFeed Downloader, Kraken Downloader and
 Quant Blazer Kraken Pilot. Real Test Pilot was dropped earlier, on 2026-11-07.
 
 ## Folder layout
@@ -44,13 +43,12 @@ theme only. Responsive down to phone width.
 | Data layer | What it does, six points (raw never changes, snapshots, end-of-day gate, no survivorship bias, publish and sync, one folder per source), domain folder layout |
 | Quant Blazer Pilot | Five nightly steps (data, backtest, ticket, approve, send and track), six "how it works" points |
 | Strategy Kit and qb-dev | What they do, six points (gate, studies, holdout, view, portfolios, AI agent), example commands |
-| qb-scout | What it does, four points (claims marked, review, holdout aware, private), its pipeline |
 | Footer | Copyright, "not investment advice", NautilusTrader non-affiliation notice |
 
 No status or roadmap list (owner's request, 2026-11-07).
 
 **Source of the content:** the master `PLAN.md` and README, `qb-pilot/PLAN.md`, `qb-pilot/plans/data-toolkit.md` and `kraken-data.md`, `qb-dev` README and
-PLAN, `qb-strategy-kit` README and `qb-scout` README, checked on 2026-11-27. The site only claims what
+PLAN, `qb-strategy-kit` README, checked on 2026-11-27 (qb-scout's section removed 2026-12-21). The site only claims what
 those files say is built.
 
 **Kept off the page on purpose:** the strategies themselves (names, rules, results), the server and

@@ -18,7 +18,6 @@
       <a href="#data">Data</a>
       <a href="#pilot">Pilot</a>
       <a href="#research">Research</a>
-      <a href="#scout">Scout</a>
     </nav>
   </div>
 </header>
@@ -179,36 +178,6 @@ qb-dev package &lt;strategy&gt;
 
 <span class="c"># charts of every run and study</span>
 qb-dev view &lt;strategy&gt; --pdf</code></pre>
-    </div>
-  </section>
-
-  <section id="scout" class="project alt">
-    <div class="wrap project-grid">
-      <div>
-        <p class="eyebrow">Project 04 &middot; Ideas</p>
-        <h2>qb-scout</h2>
-        <p>
-          A research bot that turns papers, articles and links into short wiki pages that wait for
-          review. Send it a file or forward an email; it reads the document, extracts each
-          strategy's rules and claimed results, and checks its own work before anything reaches
-          the wiki.
-        </p>
-        <ul class="points">
-          <li><strong>Every claim marked.</strong> Each point is marked as found in the source (with its page), not found, only partly supported, or a guess.</li>
-          <li><strong>Nothing without review.</strong> Pages land in an inbox. They join the wiki only when accepted, as edited.</li>
-          <li><strong>Holdout aware.</strong> Each idea notes whether its results may already overlap the 24-month holdout used in research.</li>
-          <li><strong>Private and local.</strong> A Rust program on the owner's machine, kept apart from the trading system because it reads outside documents.</li>
-        </ul>
-        <p class="meta">Rust &middot; Claude &middot; Markdown wiki</p>
-      </div>
-      <pre class="code" aria-label="How qb-scout processes a document"><code><span class="c"># a document becomes a wiki page</span>
-file, link or email
-  -&gt; queue
-  -&gt; read and extract
-  -&gt; second read checks the claims
-  -&gt; code checks quotes and dates
-  -&gt; inbox, waiting for review
-  -&gt; accepted into the wiki</code></pre>
     </div>
   </section>
 
