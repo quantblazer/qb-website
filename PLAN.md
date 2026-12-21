@@ -27,7 +27,7 @@ PLAN.md           this file
 
 ## What is built
 **Stack:** plain HTML and CSS. No JavaScript, no build step, no dependencies. Open `index.html` in a
-browser. Served by GitHub Pages from `main`: https://quantblazer.github.io/qb_website/ (every push
+browser. Served by GitHub Pages from `main`: https://quantblazer.github.io/qb-website/ (every push
 to `main` republishes it).
 
 **Design:** colours taken from the logo (navy ink on warm paper, one rust accent), system fonts, light
