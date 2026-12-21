@@ -120,7 +120,6 @@ nav a:hover { color: var(--ink); }
   grid-template-columns: 1fr 48px 1fr 48px 1fr;
   align-items: center;
 }
-.flow-col { display: grid; gap: 16px; }
 .flow-4 { grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr; }
 .node {
   display: flex;
@@ -170,10 +169,6 @@ a.node:hover { border-color: var(--ink); }
 .points li { padding-left: 18px; border-left: 3px solid var(--line); color: var(--ink-soft); }
 .points strong { color: var(--ink); }
 .meta { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
-.text-link { font-weight: 650; text-underline-offset: 4px; }
-.text-link::after { content: " \2192"; }
-.text-link:hover { color: var(--accent); }
-
 .code {
   margin: 0;
   padding: 22px 24px;

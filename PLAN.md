@@ -7,9 +7,11 @@ folder) and how its parts fit together:
 1. **Data layer** (the data modules of `qb-pilot`, in its `data` container) — nightly Kraken daily
    candles kept as received, a NautilusTrader catalog in immutable, versioned snapshots, an end-of-day
    gate, published to Backblaze B2 and synced by dev machines. No trading key.
-2. **Quant Blazer Pilot** (`qb-pilot`) — one Rust program and Docker image, run as three containers
-   (`data`, `pilot`, `exec`): nightly Kraken data, backtests of every strategy, order tickets, sending,
-   fill sync and live-versus-backtest comparison. Trading live on Kraken since 2026-11-26.
+2. **Quant Blazer Pilot** (`qb-pilot`) — one Rust program and Docker image, run as a `data` container
+   and a `pilot` and an `exec` container for each broker account: nightly data, backtests of every
+   strategy, order tickets, sending, fill sync and live-versus-backtest comparison. Trading live on
+   Kraken since 2026-11-26; futures (IQFeed data) on an Interactive Brokers paper account since
+   December 2026.
 3. **Strategy Kit and qb-dev** (`qb-strategy-kit`, `qb-dev`) — Python SDK and backtest worker on
    NautilusTrader, and the research CLI around it: new, backtest, check, robustness studies, holdout,
    view, package, portfolios, Claude Code plugin and MCP server.
@@ -39,7 +41,7 @@ theme only. Responsive down to phone width.
 |---|---|
 | Header | Wordmark and anchor links to each section (sticky) |
 | Hero | Headline, one-paragraph summary, logo |
-| How it fits | Diagram: Data layer → Strategy Kit and qb-dev → Quant Blazer Pilot → Kraken account. Same package on the same data, same fills |
+| How it fits | Diagram: Data layer → Strategy Kit and qb-dev → Quant Blazer Pilot → Broker accounts (Kraken live, Interactive Brokers on paper). Same package on the same data, same fills |
 | Data layer | What it does, six points (raw never changes, snapshots, end-of-day gate, no survivorship bias, publish and sync, one folder per source), domain folder layout |
 | Quant Blazer Pilot | Five nightly steps (data, backtest, ticket, approve, send and track), six "how it works" points, a futures paragraph (IQFeed data, Interactive Brokers on paper; 2026-12-21) |
 | Strategy Kit and qb-dev | What they do, six points (gate, studies, holdout, view, portfolios, AI agent), example commands |
