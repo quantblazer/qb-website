@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quant Blazer | Data and automation for systematic trading</title>
-  <meta name="description" content="Quant Blazer is a framework for researching, testing and trading rule-based strategies: Python strategies backtested on NautilusTrader, and Quant Blazer Pilot, which runs the nightly data, backtests and orders on Kraken.">
+  <meta name="description" content="Quant Blazer is a framework for researching, testing and trading rule-based strategies: Python strategies backtested on NautilusTrader, and Quant Blazer Pilot, which runs the nightly data, backtests and orders on Kraken, and futures on an Interactive Brokers paper account.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -33,7 +33,8 @@
           Quant Blazer is a framework for researching, testing and trading rule-based strategies.
           A data layer keeps clean, versioned market data. Strategies are written in Python and
           backtested on NautilusTrader. Quant Blazer Pilot re-runs every backtest each night on the
-          new data and turns the live strategies' signals into orders on Kraken.
+          new data and turns the live strategies' signals into orders on Kraken, and futures orders on an
+          Interactive Brokers paper account.
         </p>
         <div class="actions">
           <a class="button" href="#pipeline">See how it fits together</a>
@@ -54,7 +55,7 @@
         on both sides, so what runs live is exactly what was tested.
       </p>
 
-      <div class="flow flow-4" role="img" aria-label="The data layer publishes versioned market data; research tools build and package a strategy on it; Quant Blazer Pilot runs nightly backtests and order tickets; orders go to the Kraken account through a separate container.">
+      <div class="flow flow-4" role="img" aria-label="The data layer publishes versioned market data; research tools build and package a strategy on it; Quant Blazer Pilot runs nightly backtests and order tickets; orders go to the Kraken account, and futures to an Interactive Brokers paper account, through a separate container.">
         <a class="node" href="#data">
           <span class="node-kind">Data</span>
           <strong>Data layer</strong>
@@ -75,8 +76,8 @@
         <div class="flow-arrow" aria-hidden="true"></div>
         <div class="node node-out">
           <span class="node-kind">Execution</span>
-          <strong>Kraken account</strong>
-          <span>Orders checked against caps and sent by their own container</span>
+          <strong>Broker accounts</strong>
+          <span>Kraken, live. Interactive Brokers futures, on paper. Orders checked against caps and sent by their own container</span>
         </div>
       </div>
     </div>
@@ -122,9 +123,10 @@ eod.json -&gt; ready for the session?</code></pre>
       <p class="eyebrow">Project 02 &middot; Trading</p>
       <h2>Quant Blazer Pilot</h2>
       <p class="section-lede">
-        One Rust program in one Docker image, run as three containers. It keeps the market data,
+        One Rust program in one Docker image, run as a data container and a pilot and an exec container for each broker account. It keeps the market data,
         backtests every strategy each night on the new bars, and trades the ones chosen to be
-        Live. It has been trading on Kraken since November 2026.
+        Live. It has been trading on Kraken since November 2026, and has run futures on an Interactive Brokers
+        paper account since December 2026.
       </p>
 
       <ol class="steps">
@@ -132,12 +134,12 @@ eod.json -&gt; ready for the session?</code></pre>
         <li><span class="step-n">2</span><strong>Backtest</strong><span>Every strategy re-run on the new data the moment it is ready, Live ones first.</span></li>
         <li><span class="step-n">3</span><strong>Ticket</strong><span>The backtest's new entries, sized to the real account; exits for the positions actually held.</span></li>
         <li><span class="step-n">4</span><strong>Approve</strong><span>Per strategy, by hand or automatically, within caps and an expiry time.</span></li>
-        <li><span class="step-n">5</span><strong>Send and track</strong><span>Orders go to Kraken, fills are synced, and live results are compared with the backtest.</span></li>
+        <li><span class="step-n">5</span><strong>Send and track</strong><span>Orders go to the broker, fills are synced, and live results are compared with the backtest.</span></li>
       </ol>
 
       <h3>How it works</h3>
       <ul class="points points-2col">
-        <li><strong>Three containers, one image.</strong> <code>data</code> keeps the market data, <code>pilot</code> runs the cycle and the page, and <code>exec</code> is the only holder of trading keys, with caps the pilot cannot change.</li>
+        <li><strong>Separate containers, one image.</strong> <code>data</code> keeps the market data; for each broker account, <code>pilot</code> runs the cycle and <code>exec</code> is the only holder of its trading keys, with caps the pilot cannot change. Interactive Brokers' own gateway runs beside them.</li>
         <li><strong>Live follows the backtest.</strong> Every strategy is backtested daily on the same standard account. Live entries are copied from it; exits follow the strategy's own rule for the positions really held.</li>
         <li><strong>Same package, same fills.</strong> Strategies arrive as hashed packages from qb-dev, and every run records the data version it used, so a result can always be reproduced.</li>
         <li><strong>Only what the account can trade.</strong> Pairs the exchange does not offer in the account's region are left out of the data itself, so the backtest never holds a coin the account cannot.</li>
