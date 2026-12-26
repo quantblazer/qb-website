@@ -134,6 +134,7 @@ nav a:hover { color: var(--ink); }
   color: var(--ink-soft);
 }
 .node strong { color: var(--ink); font-size: 1.08rem; }
+.nowrap { white-space: nowrap; }
 a.node:hover { border-color: var(--ink); }
 .node-kind {
   font-size: 0.7rem;
@@ -182,7 +183,7 @@ a.node:hover { border-color: var(--ink); }
 }
 .code .c { color: var(--code-dim); }
 
-/* Real Test Pilot */
+/* Numbered steps */
 .steps {
   list-style: none;
   padding: 0;
@@ -216,7 +217,53 @@ a.node:hover { border-color: var(--ink); }
   margin-bottom: 4px;
 }
 
+.steps-4 { grid-template-columns: repeat(4, 1fr); margin-bottom: 0; }
+
 .points-2col { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+
+.subsection { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+.subsection h3 { font-size: 1.4rem; }
+.subsection .section-lede { margin-bottom: 28px; }
+
+/* Markets and their status */
+.markets { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.market {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.market header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.market h3 { margin: 0; font-size: 1.25rem; }
+.market dl { margin: 0; }
+.market dt {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.market dd { margin: 2px 0 14px; color: var(--ink-soft); font-size: 0.97rem; }
+.market dd:last-child { margin-bottom: 0; }
+.status {
+  flex: none;
+  padding: 3px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-live { background: var(--ink); color: #fff; }
+.status-paper { background: var(--accent); border-color: var(--accent); color: #fff; }
+.status-building { color: var(--ink); }
+.status-planned { border-style: dashed; border-color: var(--ink-soft); color: var(--ink-soft); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 0.85rem; color: var(--ink-soft); }
@@ -242,7 +289,7 @@ a.node:hover { border-color: var(--ink); }
     border-right: 6px solid transparent;
   }
   .steps { grid-template-columns: 1fr 1fr; }
-  .points-2col { grid-template-columns: 1fr; }
+  .points-2col, .markets { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
