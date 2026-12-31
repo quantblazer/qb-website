@@ -278,7 +278,19 @@ a.node:hover { border-color: var(--ink); }
 .status-live { background: var(--ink); color: #fff; }
 .status-paper { background: var(--accent); border-color: var(--accent); color: #fff; }
 .status-building { color: var(--ink); }
-.status-planned { border-style: dashed; border-color: var(--ink-soft); color: var(--ink-soft); }
+
+/* What comes next */
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+.roadmap section {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.roadmap h3 { font-size: 1.25rem; }
+.roadmap ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.roadmap li { font-size: 0.97rem; color: var(--ink-soft); }
+.roadmap strong { display: block; color: var(--ink); }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 0.85rem; color: var(--ink-soft); }
@@ -306,13 +318,14 @@ a.node:hover { border-color: var(--ink); }
     border-right: 6px solid transparent;
   }
   .steps { grid-template-columns: 1fr 1fr; }
-  .points-2col, .markets, .shots { grid-template-columns: 1fr; }
+  .points-2col, .markets, .shots, .roadmap { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
   .steps { grid-template-columns: 1fr; }
   nav { gap: 9px; }
   nav a { font-size: 0.84rem; }
+  nav a[href="#pipeline"] { display: none; } /* the button at the top goes there */
 }
 
 /* Inline code in text */

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quant Blazer | Data and automation for systematic trading</title>
-  <meta name="description" content="Quant Blazer takes a rule-based trading strategy from idea to order: clean market data, hard testing, a backtest every night and the orders that follow from it. Crypto live on Kraken, futures on an Interactive Brokers paper account, with live futures, MetaTrader 5 and ETFs to come.">
+  <meta name="description" content="Quant Blazer takes a rule-based trading strategy from idea to order: clean market data, hard testing, a backtest every night and the orders that follow from it. Crypto live on Kraken, futures on an Interactive Brokers paper account, MetaTrader 5 in testing and ETFs being built.">
   <link rel="canonical" href="https://quantblazer.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quant Blazer">
@@ -30,6 +30,7 @@
       <a href="#data">Data</a>
       <a href="#research">Research</a>
       <a href="#pilot">Pilot</a>
+      <a href="#next">Next</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -46,7 +47,8 @@
           Quant Blazer takes a rule-based trading strategy from idea to order. It keeps clean market
           data, tests a strategy hard before it trades, runs every backtest again each night and
           sends the orders that follow from it. Today it trades crypto live on Kraken and futures on
-          an Interactive Brokers paper account. Live futures, MetaTrader 5 and ETFs are on the way.
+          an Interactive Brokers paper account. MetaTrader 5 is in testing, ETFs are being built, and
+          live futures follow once the paper account has proved itself.
         </p>
         <div class="actions">
           <a class="button" href="#pipeline">See how it fits together</a>
@@ -89,7 +91,7 @@
         <a class="node node-out" href="#markets">
           <span class="node-kind">Execution</span>
           <strong>Broker accounts</strong>
-          <span>Kraken and Interactive Brokers now, MetaTrader 5 later</span>
+          <span>Kraken and Interactive Brokers now, MetaTrader 5 next</span>
         </a>
       </div>
     </div>
@@ -103,7 +105,7 @@
         When it is finished, one installation runs crypto, futures, MetaTrader 5 and ETFs side by
         side. Each market has its own data and its own accounts, so a problem in one stays there.
         All of them share the same nightly routine, the same approval step and one page to watch
-        them on. This is where each one stands in December 2026.
+        them on. This is where each one stood on 31 December 2026.
       </p>
 
       <div class="markets">
@@ -136,26 +138,26 @@
         <article class="market">
           <header>
             <h3>MetaTrader 5</h3>
-            <span class="status status-building">Being built</span>
+            <span class="status status-building">In testing</span>
           </header>
           <dl>
             <dt>Today</dt>
-            <dd>The data connection is in development. Each MT5 terminal becomes a data source of its own, with the symbols chosen for it.</dd>
+            <dd>Prices for futures and crypto CFDs arrive every night from the broker's own terminals, and about twenty strategies are backtested on them. The order side is built, but it has not placed an order yet.</dd>
             <dt>When finished</dt>
-            <dd>Crypto CFDs and futures through MT5 brokers. Strategies are tested on the broker's own prices, because those are the prices they trade, and orders go through the same terminal.</dd>
+            <dd>Futures and crypto CFDs through MT5. Strategies are tested on the broker's own prices, because those are the prices they trade, and orders go through the same terminal. Each position carries its own stop and target.</dd>
           </dl>
         </article>
 
         <article class="market">
           <header>
             <h3>ETFs</h3>
-            <span class="status status-planned">Planned</span>
+            <span class="status status-building">Being built</span>
           </header>
           <dl>
             <dt>Today</dt>
-            <dd>The history is collected: prices, dividends and splits of more than 11,000 funds, closed ones included. The connection itself comes after MetaTrader 5.</dd>
+            <dd>The data source started on 31 December 2026, with prices, dividends and splits of about 160 funds. ETF strategies can be written and tested. The pilot cannot trade them yet.</dd>
             <dt>When finished</dt>
-            <dd>Strategies on large ETFs, on daily bars, with dividends and splits counted in the backtest. The plan is to trade them from another Interactive Brokers account.</dd>
+            <dd>Portfolios of ETFs rebalanced every week or month, and strategies on single funds. Backtests count dividends, splits and whole shares. They trade from Interactive Brokers accounts of their own, never mixed with the futures.</dd>
           </dl>
         </article>
       </div>
@@ -177,7 +179,8 @@
           <li><strong>Every version is kept apart.</strong> Each rebuild is a new snapshot, checked file by file before anyone uses it. A backtest records which one it ran on, so a result can be repeated.</li>
           <li><strong>No trading on half a night.</strong> Data counts as ready only when the session has closed and the required symbols are in. The pilot waits for that signal.</li>
           <li><strong>No survivorship bias.</strong> Crypto pairs that were delisted keep their history, so a backtest also meets the coins that failed.</li>
-          <li><strong>One folder per source.</strong> Kraken and IQFeed share no files, and MetaTrader 5 and ETFs will be kept apart the same way, so a correction in one cannot disturb another.</li>
+          <li><strong>Missing weeks are pointed out.</strong> Vendors' histories have holes. When one is found, the data page says so, and so does every backtest that runs over it.</li>
+          <li><strong>One folder per source.</strong> Kraken, IQFeed, MetaTrader 5 and the ETFs share no files, so a correction in one cannot disturb another.</li>
         </ul>
         <p class="meta">Rust &middot; NautilusTrader Parquet catalog &middot; Backblaze B2</p>
       </div>
@@ -207,16 +210,21 @@ eod.json -&gt; ready for the session?</code></pre>
             traded, before the market does.
           </p>
           <ul class="points">
+            <li><strong>Ask the market first.</strong> The edge finder shows what a market has tended to do, after costs and against chance, before any strategy is written.</li>
             <li><strong>Pass or fail first.</strong> A mechanical check accepts or refuses a strategy before anyone forms an opinion about it.</li>
             <li><strong>Studies that try to break it.</strong> Changed parameters, removed conditions, random entries, year by year, walk-forward and the probability of overfitting.</li>
             <li><strong>An honest final exam.</strong> A new strategy's last 24 months are kept back, and the run on them is meant to be made once, at the end. A second one goes on the record.</li>
-            <li><strong>Portfolios.</strong> Crypto strategies are combined by weight, futures in whole contracts. A saved portfolio is frozen and judged by what it does from that day on.</li>
+            <li><strong>A grade for the evidence.</strong> Seven questions give a strategy a letter from A to E. It says how strong the evidence is, not how much the strategy will earn.</li>
+            <li><strong>Portfolios.</strong> Crypto strategies are combined by weight, futures in whole contracts, and an ETF portfolio holds its funds at target weights. A saved portfolio is frozen and judged by what it does from that day on.</li>
             <li><strong>Live against backtest.</strong> One board lists every strategy, compares its real results with its backtest and marks the ones that drift.</li>
             <li><strong>A desktop panel and an AI agent.</strong> The panel shows strategies, portfolios and running jobs. The same tools are open to Claude Code, Codex and other MCP apps.</li>
           </ul>
           <p class="meta">Python &middot; NautilusTrader &middot; Claude Code plugin &middot; MCP</p>
         </div>
-        <pre class="code" aria-label="Example qb-dev commands"><code><span class="c"># a strategy from idea to package</span>
+        <pre class="code" aria-label="Example qb-dev commands"><code><span class="c"># what does a market tend to do?</span>
+qb-dev edge ES
+
+<span class="c"># a strategy from idea to package</span>
 qb-dev new
 qb-dev backtest &lt;strategy&gt;
 qb-dev check &lt;strategy&gt;
@@ -255,7 +263,8 @@ qb-dev board --page</code></pre>
         <p class="section-lede">
           StrategyQuant X (SQX) searches for strategies by the thousand. Quant Blazer takes one at a
           time, rebuilds it in Python and proves the copy before trusting any result. The first
-          converted strategies reached the futures paper account in December 2026.
+          converted strategies reached the futures paper account in December 2026, and others are
+          backtested every night on MetaTrader 5 prices.
         </p>
         <ol class="steps steps-4">
           <li><span class="step-n">1</span><strong>Choose</strong><span>One strategy from an SQX project, deciding once a day and built on the same data Quant Blazer uses.</span></li>
@@ -291,6 +300,49 @@ qb-dev board --page</code></pre>
         <li><strong>Told, not watched.</strong> Telegram and email say when a ticket is ready or something failed. An outside monitor raises the alarm if the pilot goes quiet.</li>
       </ul>
       <p class="meta">Rust &middot; Docker &middot; SQLite &middot; NautilusTrader backtest worker</p>
+    </div>
+  </section>
+
+  <section id="next" class="project">
+    <div class="wrap">
+      <p class="eyebrow">The plan</p>
+      <h2>What comes next</h2>
+      <p class="section-lede">
+        The work that is planned, in the order it is meant to happen. Each step has to
+        prove itself before the next one relies on it, so the list has an order but no promised dates.
+      </p>
+
+      <div class="roadmap">
+        <section>
+          <h3>Under way</h3>
+          <ul>
+            <li><strong>Futures stops and targets.</strong> The first converted strategies trade on the paper account. Their stops and profit targets now have to work there as they do in the backtest.</li>
+            <li><strong>MetaTrader 5 order test.</strong> A small test in early January 2027 shows how the broker treats orders during the daily break. If it refuses them, the pilot will hold them until the market opens.</li>
+            <li><strong>ETF data.</strong> The new source has to run five nights by itself before the pilot relies on it.</li>
+            <li><strong>ETF portfolios.</strong> The first ones are being studied in research.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Next</h3>
+          <ul>
+            <li><strong>First MetaTrader 5 strategy.</strong> One futures strategy trades alone and is watched. The others follow one at a time.</li>
+            <li><strong>Crypto CFDs.</strong> Backtested every night today, with orders to come after the MetaTrader 5 futures.</li>
+            <li><strong>ETFs in the pilot.</strong> Whole shares, sales before purchases and limits of their own. First on an Interactive Brokers paper account, then live.</li>
+            <li><strong>Live futures.</strong> A live Interactive Brokers account beside the paper one, once the paper trades have held up.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Later</h3>
+          <ul>
+            <li><strong>Rebalancing by hand.</strong> For an account the pilot is not connected to, it sends the list of orders. You place them and type in the fills.</li>
+            <li><strong>A second futures feed.</strong> Interactive Brokers' own prices as a nightly check on IQFeed, and as its backup.</li>
+            <li><strong>One test for every broker.</strong> The same scripted orders, run on each broker's account.</li>
+            <li><strong>Shorter nights.</strong> Several backtests side by side, as the number of strategies grows.</li>
+            <li><strong>NautilusTrader 2.0.</strong> One move to the finished version, once every strategy's fills are proven the same or each difference is explained.</li>
+            <li><strong>Stocks.</strong> After ETFs, on the same data connection.</li>
+          </ul>
+        </section>
+      </div>
     </div>
   </section>
 
